@@ -916,7 +916,7 @@ section {
 /* Multi-Platform Reviews Hub */
 .platform-scoreboard {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 16px;
   margin-bottom: 24px;
 }
@@ -1766,7 +1766,7 @@ footer h5 {
 @media (max-width: 1080px) {
   .hero-inner { grid-template-columns: 1fr; }
   .hero-card { max-width: 540px; }
-  .platform-scoreboard { grid-template-columns: repeat(3, 1fr); }
+  .platform-scoreboard { grid-template-columns: repeat(2, 1fr); }
   .nearby-grid { grid-template-columns: repeat(2, 1fr); }
   .terms-panel { grid-template-columns: repeat(2, 1fr); }
 }
