@@ -1,0 +1,12 @@
+{
+  "name": "sewa-niwas-pg-zirakpur",
+  "version": "1.0.0",
+  "description": "Sewa Niwas PG Zirakpur website with dynamic admin panel backed by .env authentication",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

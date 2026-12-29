@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel | Sewa Niwas PG, Zirakpur</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/png" href="img/favicon-32.png" sizes="32x32">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800;6..12,900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+  <!-- LOGIN VIEW -->
+  <main class="login-screen" id="loginView">
+    <div class="login-card">
+      <div class="login-brand">
+        <img src="img/logo.png" alt="Sewa Niwas PG" class="login-logo">
+        <span class="badge-pill">Admin Portal</span>
+      </div>
+
+      <h1>Sign in to manage Sewa Niwas PG</h1>
+      <p class="login-sub">Update room prices, availability, visit timings, stay terms, contact details, and FAQs dynamically.</p>
+
+      <form id="loginForm" autocomplete="off">
+        <div class="field">
+          <label for="loginUsername">Username</label>
+          <input type="text" id="loginUsername" name="username" placeholder="Enter admin username" required autocomplete="username">
+        </div>
+
+        <div class="field">
+          <label for="loginPassword">Password</label>
+          <div class="password-wrap">
+            <input type="password" id="loginPassword" name="password" placeholder="Enter admin password" required autocomplete="current-password">
+            <button type="button" class="toggle-pass" id="togglePasswordBtn" aria-label="Show password">Show</button>
+          </div>
+        </div>
+
+        <p class="login-error" id="loginError" role="alert" hidden></p>
+
+        <button type="submit" class="btn btn-primary btn-full" id="loginSubmitBtn">Sign In</button>
+      </form>
+
+      <div class="login-footer">
+        <a href="/" class="back-link">← Back to Public Website</a>
+        <span class="env-hint">Credentials verified from <code>.env</code></span>
+      </div>
+    </div>
+  </main>
+
+  <!-- DASHBOARD VIEW -->
+  <div class="dashboard" id="dashboardView" hidden>
+
+    <header class="admin-header">
+      <div class="admin-container admin-header-inner">
+        <div class="admin-brand">
+          <img src="img/logo.png" alt="Sewa Niwas PG" class="admin-logo">
+          <div>
+            <strong>Sewa Niwas PG — Admin Panel</strong>
+            <span class="admin-user-line">Signed in as <b id="sessionUsername">admin</b></span>
+          </div>
+        </div>
+
+        <div class="admin-header-actions">
+          <span class="unsaved-pill" id="unsavedPill" hidden>Unsaved changes</span>
+          <a href="/" target="_blank" rel="noopener" class="btn btn-outline-navy">View Live Site ↗</a>
+          <button type="button" class="btn btn-outline-danger" id="resetBtn">Reset Defaults</button>
+          <button type="button" class="btn btn-primary" id="saveAllBtn">Save Changes</button>
+          <button type="button" class="btn btn-ghost" id="logoutBtn">Logout</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="admin-container admin-body">
+
+      <!-- Tab Navigation -->
+      <nav class="admin-tabs" aria-label="Admin sections">
+        <button type="button" class="admin-tab active" data-tab="rooms">🛏️ Rooms &amp; Pricing</button>
+        <button type="button" class="admin-tab" data-tab="timings">🕒 Timings &amp; Stay Terms</button>
+        <button type="button" class="admin-tab" data-tab="contact">📞 Contact, Hero &amp; Banner</button>
+        <button type="button" class="admin-tab" data-tab="faqs">❓ FAQs</button>
+      </nav>
+
+      <!-- TAB 1: ROOMS & PRICING -->
+      <section class="tab-panel active" id="panel-rooms">
+        <div class="panel-head">
+          <div>
+            <h2>Rooms, Monthly Rent &amp; Availability</h2>
+            <p>Changes update the room cards, prices, availability badges, and WhatsApp enquiry links on the live website.</p>
+          </div>
+          <button type="button" class="btn btn-outline-navy" id="addRoomBtn">+ Add Room Plan</button>
+        </div>
+        <div id="roomsEditor" class="cards-stack"></div>
+      </section>
+
+      <!-- TAB 2: TIMINGS & STAY TERMS -->
+      <section class="tab-panel" id="panel-timings">
+        <div class="panel-head">
+          <div>
+            <h2>Timings, Gate Policy &amp; Stay Terms</h2>
+            <p>Control visit hours, resident access hours, security deposit info, notice period, and portal rate summaries.</p>
+          </div>
+        </div>
+
+        <div class="editor-card">
+          <h3>Operational Timings &amp; Access</h3>
+          <div class="grid-2">
+            <div class="field">
+              <label for="timings_visitHours">Top Bar Visit Hours</label>
+              <input type="text" id="timings_visitHours" data-path="timings.visitHours">
+            </div>
+            <div class="field">
+              <label for="timings_visitHoursDetailed">Detailed Walk-In Visit Hours</label>
+              <input type="text" id="timings_visitHoursDetailed" data-path="timings.visitHoursDetailed">
+            </div>
+            <div class="field">
+              <label for="timings_residentAccess">Resident Access Label</label>
+              <input type="text" id="timings_residentAccess" data-path="timings.residentAccess">
+            </div>
+            <div class="field">
+              <label for="timings_kitchenAccess">Kitchen Access Label</label>
+              <input type="text" id="timings_kitchenAccess" data-path="timings.kitchenAccess">
+            </div>
+            <div class="field">
+              <label for="timings_gatePolicyTitle">Gate Policy Highlight (Hero Stat)</label>
+              <input type="text" id="timings_gatePolicyTitle" data-path="timings.gatePolicyTitle">
+            </div>
+            <div class="field">
+              <label for="timings_gatePolicySub">Gate Policy Subtitle</label>
+              <input type="text" id="timings_gatePolicySub" data-path="timings.gatePolicySub">
+            </div>
+          </div>
+        </div>
+
+        <div class="editor-card">
+          <h3>Portal Rates &amp; Stay Terms Cards (Below Rooms)</h3>
+          <div class="grid-2">
+            <div class="sub-box">
+              <h4>Card 1 — Portal Rates</h4>
+              <div class="field"><label for="terms_portalRatesLabel">Label</label><input type="text" id="terms_portalRatesLabel" data-path="terms.portalRatesLabel"></div>
+              <div class="field"><label for="terms_portalRatesValue">Highlight Value</label><input type="text" id="terms_portalRatesValue" data-path="terms.portalRatesValue"></div>
+              <div class="field"><label for="terms_portalRatesNote">Description</label><textarea id="terms_portalRatesNote" rows="2" data-path="terms.portalRatesNote"></textarea></div>
+            </div>
+
+            <div class="sub-box">
+              <h4>Card 2 — Security Deposit</h4>
+              <div class="field"><label for="terms_depositLabel">Label</label><input type="text" id="terms_depositLabel" data-path="terms.depositLabel"></div>
+              <div class="field"><label for="terms_depositValue">Highlight Value</label><input type="text" id="terms_depositValue" data-path="terms.depositValue"></div>
+              <div class="field"><label for="terms_depositNote">Description</label><textarea id="terms_depositNote" rows="2" data-path="terms.depositNote"></textarea></div>
+            </div>
+
+            <div class="sub-box">
+              <h4>Card 3 — Notice &amp; Flexibility</h4>
+              <div class="field"><label for="terms_noticeLabel">Label</label><input type="text" id="terms_noticeLabel" data-path="terms.noticeLabel"></div>
+              <div class="field"><label for="terms_noticeValue">Highlight Value</label><input type="text" id="terms_noticeValue" data-path="terms.noticeValue"></div>
+              <div class="field"><label for="terms_noticeNote">Description</label><textarea id="terms_noticeNote" rows="2" data-path="terms.noticeNote"></textarea></div>
+            </div>
+
+            <div class="sub-box">
+              <h4>Card 4 — House Policy</h4>
+              <div class="field"><label for="terms_policyLabel">Label</label><input type="text" id="terms_policyLabel" data-path="terms.policyLabel"></div>
+              <div class="field"><label for="terms_policyValue">Highlight Value</label><input type="text" id="terms_policyValue" data-path="terms.policyValue"></div>
+              <div class="field"><label for="terms_policyNote">Description</label><textarea id="terms_policyNote" rows="2" data-path="terms.policyNote"></textarea></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: CONTACT, HERO & BANNER -->
+      <section class="tab-panel" id="panel-contact">
+        <div class="panel-head">
+          <div>
+            <h2>Announcement Banner, Contact Info &amp; Hero Content</h2>
+            <p>Show a live announcement bar at the top of the page or update phone numbers, address, and hero stats.</p>
+          </div>
+        </div>
+
+        <div class="editor-card">
+          <h3>Live Announcement Banner</h3>
+          <div class="toggle-row">
+            <label class="switch">
+              <input type="checkbox" id="banner_enabled" data-path="banner.enabled">
+              <span class="slider"></span>
+            </label>
+            <div>
+              <strong>Show Announcement Banner above Navigation</strong>
+              <p class="muted-small">Great for highlighting vacant beds, festive discounts, or urgent notices.</p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="banner_text">Announcement Message</label>
+            <input type="text" id="banner_text" data-path="banner.text" placeholder="e.g., 2 AC Single Rooms Available Now — Zero Brokerage!">
+          </div>
+        </div>
+
+        <div class="editor-card">
+          <h3>Contact &amp; Property Info</h3>
+          <div class="grid-2">
+            <div class="field"><label for="contact_primaryPhone">Primary Phone (Call Links)</label><input type="text" id="contact_primaryPhone" data-path="contact.primaryPhone"></div>
+            <div class="field"><label for="contact_secondaryPhone">Alternate Phone</label><input type="text" id="contact_secondaryPhone" data-path="contact.secondaryPhone"></div>
+            <div class="field"><label for="contact_whatsappNumber">WhatsApp Digits (with country code, no +)</label><input type="text" id="contact_whatsappNumber" data-path="contact.whatsappNumber"></div>
+            <div class="field"><label for="contact_email">Contact Email</label><input type="email" id="contact_email" data-path="contact.email"></div>
+            <div class="field"><label for="contact_managedBy">Managed By</label><input type="text" id="contact_managedBy" data-path="contact.managedBy"></div>
+            <div class="field"><label for="contact_suitableFor">Suitable For</label><input type="text" id="contact_suitableFor" data-path="contact.suitableFor"></div>
+            <div class="field"><label for="contact_shortAddress">Short Address (Top Bar)</label><input type="text" id="contact_shortAddress" data-path="contact.shortAddress"></div>
+            <div class="field"><label for="contact_address">Full Address (Cards, Map &amp; Footer)</label><textarea id="contact_address" rows="2" data-path="contact.address"></textarea></div>
+          </div>
+        </div>
+
+        <div class="editor-card">
+          <h3>Hero Section &amp; Key Stats</h3>
+          <div class="grid-2">
+            <div class="field"><label for="hero_eyebrow">Hero Eyebrow</label><input type="text" id="hero_eyebrow" data-path="hero.eyebrow"></div>
+            <div class="field"><label for="hero_verifiedPill">Verified Badge Pill</label><input type="text" id="hero_verifiedPill" data-path="hero.verifiedPill"></div>
+          </div>
+          <div class="field"><label for="hero_lead">Hero Intro Paragraph</label><textarea id="hero_lead" rows="3" data-path="hero.lead"></textarea></div>
+          <div id="heroStatsEditor" class="grid-2"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: FAQS -->
+      <section class="tab-panel" id="panel-faqs">
+        <div class="panel-head">
+          <div>
+            <h2>Frequently Asked Questions</h2>
+            <p>Keep rent, deposit, meals, parking, and gate-timing answers always up to date.</p>
+          </div>
+          <button type="button" class="btn btn-outline-navy" id="addFaqBtn">+ Add FAQ</button>
+        </div>
+        <div id="faqsEditor" class="cards-stack"></div>
+      </section>
+
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

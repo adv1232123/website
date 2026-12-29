@@ -240,18 +240,25 @@
 </head>
 <body>
 
+  <!-- LIVE ANNOUNCEMENT BANNER (Managed from Admin Panel) -->
+  <div class="announcement-banner" id="announcementBanner" hidden>
+    <div class="container announcement-inner">
+      <span id="announcementText"></span>
+    </div>
+  </div>
+
   <!-- TOP UTILITY BAR -->
   <div class="top-bar">
     <div class="container top-bar-inner">
       <div class="top-bar-left">
-        <span>📍 23, Sewa Niwas, Preet Colony / Adarsh Nagar, Zirakpur</span>
+        <span id="topBarAddress">📍 23, Sewa Niwas, Preet Colony / Adarsh Nagar, Zirakpur</span>
         <span class="top-bar-sep" aria-hidden="true">•</span>
-        <span>🕒 Visits: 9 AM – 5 PM Daily (24/7 Resident Access)</span>
+        <span id="topBarHours">🕒 Visits: 9 AM – 5 PM Daily (24/7 Resident Access)</span>
       </div>
       <div class="top-bar-right">
-        <a href="tel:+917837273372">📞 +91 78372 73372</a>
+        <a href="tel:+917837273372" id="topBarPhone1">📞 +91 78372 73372</a>
         <span class="top-bar-sep" aria-hidden="true">|</span>
-        <a href="tel:+917837275172">+91 78372 75172</a>
+        <a href="tel:+917837275172" id="topBarPhone2">+91 78372 75172</a>
         <span class="top-bar-sep" aria-hidden="true">|</span>
         <a href="https://maps.app.goo.gl/7n3iptMTqFrwPEnx8" target="_blank" rel="noopener">★ 4.0 Google · 4.9 Justdial</a>
       </div>
@@ -280,13 +287,13 @@
       </nav>
 
       <div class="header-actions">
-        <a class="btn btn-whatsapp btn-header" href="https://wa.me/917837273372?text=Hi%2C%20I%27m%20interested%20in%20a%20room%20at%20Sewa%20Niwas%20PG.%20Could%20you%20share%20more%20details%3F" target="_blank" rel="noopener" aria-label="WhatsApp Sewa Niwas PG">
+        <a class="btn btn-whatsapp btn-header" id="headerWhatsappBtn" href="https://wa.me/917837273372?text=Hi%2C%20I%27m%20interested%20in%20a%20room%20at%20Sewa%20Niwas%20PG.%20Could%20you%20share%20more%20details%3F" target="_blank" rel="noopener" aria-label="WhatsApp Sewa Niwas PG">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M12 2C6.5 2 2 6.5 2 12c0 1.9.5 3.7 1.5 5.3L2 22l4.8-1.5C8.3 21.5 10.1 22 12 22c5.5 0 10-4.5 10-10S17.5 2 12 2zm5.6 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.7-1.2-4.4-3.9-4.6-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5.2.6.7 1.9.8 2 .1.2.1.4 0 .6-.1.2-.1.3-.3.5-.1.2-.3.4-.4.5-.2.2-.3.4-.1.7.2.3.9 1.4 1.8 2.3 1.3 1.2 2.3 1.6 2.6 1.8.3.2.5.1.7-.1.2-.2.8-.9 1-1.2.2-.3.4-.2.7-.1.3.1 1.9.9 2.2 1 .3.2.5.2.6.4.1.2.1.9-.2 1.5z"/>
           </svg>
           <span class="btn-label">WhatsApp</span>
         </a>
-        <a class="btn btn-primary btn-header" href="tel:+917837273372">
+        <a class="btn btn-primary btn-header" id="headerCallBtn" href="tel:+917837273372">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
             <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
           </svg>
@@ -305,13 +312,13 @@
     <div class="container hero-inner">
       <div class="hero-copy">
         <div class="hero-badges">
-          <span class="eyebrow">Boys &amp; Gents PG Accommodation in Zirakpur</span>
-          <span class="hero-verified-pill">✓ Ex-Serviceman Managed · Zero Brokerage</span>
+          <span class="eyebrow" id="heroEyebrow">Boys &amp; Gents PG Accommodation in Zirakpur</span>
+          <span class="hero-verified-pill" id="heroVerifiedPill">✓ Ex-Serviceman Managed · Zero Brokerage</span>
         </div>
 
         <h1>A home away from home for <em>students &amp; professionals</em></h1>
 
-        <p class="lead">
+        <p class="lead" id="heroLead">
           Sewa Niwas PG (also listed as Sewa Singh PG) offers fully furnished single &amp; twin-sharing
           rooms near Patiala Light Point, Old Kalka Road, Zirakpur — complete with a self-cook kitchen,
           high-speed WiFi, RO water, power backup, laundry, and 24/7 CCTV security.
@@ -323,7 +330,7 @@
           <a href="#reviews" class="btn btn-outline-soft">Read All 30+ Reviews ★</a>
         </div>
 
-        <div class="hero-stats">
+        <div class="hero-stats" id="heroStats">
           <div class="hero-stat"><b>4.9★ / 4.0★</b><span>Justdial (13) &amp; Google (31)</span></div>
           <div class="hero-stat"><b>₹3,500–₹4,000+</b><span>Starting Monthly Rent</span></div>
           <div class="hero-stat"><b>No Curfew</b><span>Independent Resident Entry</span></div>
@@ -337,19 +344,19 @@
           <span class="hero-card-rating">★ 4.0 Google · ★ 4.9 Justdial</span>
         </div>
         <h3>Sewa Niwas PG</h3>
-        <p class="hero-card-sub">23, Sewa Niwas, Preet Colony / Adarsh Nagar, Old Kalka Rd, Near Patiala Light Point &amp; Gold Mark, Zirakpur</p>
+        <p class="hero-card-sub" id="heroCardAddress">23, Sewa Niwas, Preet Colony / Adarsh Nagar, Old Kalka Rd, Near Patiala Light Point &amp; Gold Mark, Zirakpur</p>
 
         <ul class="hero-card-facts">
-          <li><span>Managed By</span><strong>Sewa Singh (Ex-Serviceman) / R.S. Kushwaha</strong></li>
-          <li><span>Suitable For</span><strong>Boys, Students &amp; Working Men</strong></li>
-          <li><span>Room Options</span><strong>Single AC · Twin AC · Twin Fan</strong></li>
-          <li><span>Deposit</span><strong>From ₹1,000 – 1 Month (Plan Based)</strong></li>
-          <li><span>Walk-In Visits</span><strong>Mon–Sun, 9:00 AM – 5:00 PM</strong></li>
+          <li><span>Managed By</span><strong id="heroCardManagedBy">Sewa Singh (Ex-Serviceman) / R.S. Kushwaha</strong></li>
+          <li><span>Suitable For</span><strong id="heroCardSuitableFor">Boys, Students &amp; Working Men</strong></li>
+          <li><span>Room Options</span><strong id="heroCardRooms">Single AC · Twin AC · Twin Fan</strong></li>
+          <li><span>Deposit</span><strong id="heroCardDeposit">From ₹1,000 – 1 Month (Plan Based)</strong></li>
+          <li><span>Walk-In Visits</span><strong id="heroCardVisitHours">Mon–Sun, 9:00 AM – 5:00 PM</strong></li>
         </ul>
 
         <div class="hero-card-actions">
-          <a href="tel:+917837273372" class="btn btn-primary btn-full">Call +91 78372 73372</a>
-          <a href="tel:+917837275172" class="hero-card-alt-phone">Alternate Desk: +91 78372 75172</a>
+          <a href="tel:+917837273372" class="btn btn-primary btn-full" id="heroCardCallBtn">Call +91 78372 73372</a>
+          <a href="tel:+917837275172" class="hero-card-alt-phone" id="heroCardAltPhone">Alternate Desk: +91 78372 75172</a>
         </div>
       </aside>
     </div>
@@ -452,7 +459,7 @@
         <p>Whether you need a quiet private AC room or a budget-friendly twin-sharing bed, every stay comes fully furnished with zero brokerage.</p>
       </div>
 
-      <div class="rooms-grid">
+      <div class="rooms-grid" id="roomsGrid">
 
         <div class="room-card">
           <div class="room-img">
@@ -518,7 +525,7 @@
       </div>
 
       <!-- Verified Portal Rates & Stay Terms Strip -->
-      <div class="terms-panel">
+      <div class="terms-panel" id="termsPanel">
         <div class="terms-item">
           <span class="terms-label">Portal-Listed Rates</span>
           <strong>₹3,500–₹4,000/bed</strong>
@@ -1271,7 +1278,7 @@
         <p>Clear answers on rent, deposits, gate timings, kitchen facilities, and direct booking.</p>
       </div>
 
-      <div class="faq-wrap">
+      <div class="faq-wrap" id="faqWrap">
 
         <div class="faq-item">
           <h3 class="faq-heading"><button class="faq-q" aria-expanded="false"><span class="faq-q-text">Is there a security deposit required?</span><span class="plus" aria-hidden="true">+</span></button></h3>
@@ -1348,9 +1355,9 @@
           <h2>Ready to visit Sewa Niwas PG?</h2>
           <p>Drop by between 9 AM and 5 PM daily or call us directly — zero brokerage, transparent terms, and immediate room inspection.</p>
           <div class="hero-ctas">
-            <a href="tel:+917837273372" class="btn btn-primary">Call +91 78372 73372</a>
-            <a href="tel:+917837275172" class="btn btn-outline">Alt: +91 78372 75172</a>
-            <a href="mailto:exserviceman.sewasingh@gmail.com" class="btn btn-outline">Email Owner</a>
+            <a href="tel:+917837273372" class="btn btn-primary" id="ctaPrimaryPhone">Call +91 78372 73372</a>
+            <a href="tel:+917837275172" class="btn btn-outline" id="ctaSecondaryPhone">Alt: +91 78372 75172</a>
+            <a href="mailto:exserviceman.sewasingh@gmail.com" class="btn btn-outline" id="ctaEmail">Email Owner</a>
           </div>
         </div>
       </div>
@@ -1425,11 +1432,11 @@
             allowfullscreen></iframe>
           <div class="map-address">
             <h4>Sewa Niwas PG — 23, Old Kalka Rd, Zirakpur</h4>
-            <p>23, Sewa Niwas, Preet Colony / Adarsh Nagar, Near Patiala Light Point &amp; Gold Mark, Utrathiya / Baltana, Zirakpur, Punjab 160104 (Plus Code: MR4F+72)</p>
+            <p id="mapAddressText">23, Sewa Niwas, Preet Colony / Adarsh Nagar, Near Patiala Light Point &amp; Gold Mark, Utrathiya / Baltana, Zirakpur, Punjab 160104 (Plus Code: MR4F+72)</p>
             <div class="map-actions">
               <a href="https://maps.app.goo.gl/7n3iptMTqFrwPEnx8" target="_blank" rel="noopener" class="room-link">Open in Google Maps →</a>
-              <a href="tel:+917837273372" class="room-link">📞 78372 73372</a>
-              <a href="tel:+917837275172" class="room-link">📞 78372 75172</a>
+              <a href="tel:+917837273372" class="room-link" id="mapPhone1">📞 78372 73372</a>
+              <a href="tel:+917837275172" class="room-link" id="mapPhone2">📞 78372 75172</a>
             </div>
           </div>
         </div>
@@ -1478,18 +1485,18 @@
           <ul class="footer-contact">
             <li>
               <span class="ico" aria-hidden="true">📍</span>
-              <a href="https://maps.app.goo.gl/7n3iptMTqFrwPEnx8" target="_blank" rel="noopener">23, Sewa Niwas, Preet Colony / Adarsh Nagar, Old Kalka Rd, Near Patiala Light Point &amp; Gold Mark, Zirakpur, Punjab 160104</a>
+              <a href="https://maps.app.goo.gl/7n3iptMTqFrwPEnx8" target="_blank" rel="noopener" id="footerAddress">23, Sewa Niwas, Preet Colony / Adarsh Nagar, Old Kalka Rd, Near Patiala Light Point &amp; Gold Mark, Zirakpur, Punjab 160104</a>
             </li>
             <li>
               <span class="ico" aria-hidden="true">📞</span>
               <div>
-                <a href="tel:+917837273372">+91 78372 73372</a><br>
-                <a href="tel:+917837275172">+91 78372 75172</a>
+                <a href="tel:+917837273372" id="footerPhone1">+91 78372 73372</a><br>
+                <a href="tel:+917837275172" id="footerPhone2">+91 78372 75172</a>
               </div>
             </li>
             <li>
               <span class="ico" aria-hidden="true">✉️</span>
-              <a href="mailto:exserviceman.sewasingh@gmail.com">exserviceman.sewasingh@gmail.com</a>
+              <a href="mailto:exserviceman.sewasingh@gmail.com" id="footerEmail">exserviceman.sewasingh@gmail.com</a>
             </li>
           </ul>
         </div>
@@ -1498,7 +1505,7 @@
 
       <div class="footer-bottom">
         <span>© 2026 Sewa Niwas PG (Sewa Singh Ex-Serviceman PG). All rights reserved.</span>
-        <span>Managed by Sewa Singh &amp; Ram Sajiwan Kushwaha</span>
+        <span><span id="footerManagedBy">Managed by Sewa Singh &amp; Ram Sajiwan Kushwaha</span> · <a href="/admin" class="footer-admin-link">Admin Login</a></span>
       </div>
 
     </div>
@@ -1517,6 +1524,7 @@
 
   <!-- Floating WhatsApp button -->
   <a
+    id="whatsappFloat"
     href="https://wa.me/917837273372?text=Hi%2C%20I%27m%20interested%20in%20a%20room%20at%20Sewa%20Niwas%20PG.%20Could%20you%20share%20more%20details%3F"
     target="_blank"
     rel="noopener"
