@@ -13,6 +13,7 @@
   var togglePasswordBtn = document.getElementById('togglePasswordBtn');
 
   var sessionUsername = document.getElementById('sessionUsername');
+  var storageWarning = document.getElementById('storageWarning');
   var unsavedPill = document.getElementById('unsavedPill');
   var saveAllBtn = document.getElementById('saveAllBtn');
   var resetBtn = document.getElementById('resetBtn');
@@ -292,6 +293,15 @@
     });
   }
 
+  function updateStorageBanner(storage) {
+    if (!storageWarning) return;
+    if (storage && storage.persistent === false) {
+      storageWarning.hidden = false;
+    } else {
+      storageWarning.hidden = true;
+    }
+  }
+
   function populateDashboard(config) {
     currentConfig = JSON.parse(JSON.stringify(config));
     bindStaticFields();
@@ -315,6 +325,7 @@
         var data = await res.json();
         if (data.authenticated) {
           sessionUsername.textContent = data.username || 'admin';
+          updateStorageBanner(data.storage);
           loginView.hidden = true;
           dashboardView.hidden = false;
           await loadDashboard();
@@ -352,6 +363,7 @@
         } else {
           loginPassword.value = '';
           sessionUsername.textContent = data.username || 'admin';
+          updateStorageBanner(data.storage);
           loginView.hidden = true;
           dashboardView.hidden = false;
           await loadDashboard();
@@ -422,6 +434,7 @@
           return;
         }
         populateDashboard(data.config);
+        updateStorageBanner(data.storage);
         showToast('Changes saved! Live website updated.', 'success');
       } catch {
         showToast('Network error while saving.', 'error');

@@ -474,3 +474,18 @@ code {
   .grid-2, .grid-3 { grid-template-columns: 1fr; }
   .admin-container { padding: 0 16px; }
 }
+
+.storage-warning {
+  background: #FFF6E8;
+  border: 1px solid rgba(223, 162, 79, 0.7);
+  border-left: 4px solid var(--gold-deep);
+  color: var(--navy-darker);
+  padding: 13px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 0.87rem;
+  margin-bottom: 20px;
+}
+
+.storage-warning[hidden] {
+  display: none;
+}

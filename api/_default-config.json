@@ -1,0 +1,125 @@
+{
+  "banner": {
+    "enabled": false,
+    "text": "Limited AC & Twin-Sharing Beds Available — Zero Brokerage Direct Owner Booking!"
+  },
+  "timings": {
+    "visitHours": "9 AM – 5 PM Daily",
+    "visitHoursDetailed": "Mon–Sun, 9:00 AM – 5:00 PM",
+    "residentAccess": "24/7 Resident Access",
+    "kitchenAccess": "Open Self-Cook Kitchen",
+    "gatePolicyTitle": "No Curfew",
+    "gatePolicySub": "Independent Resident Entry"
+  },
+  "contact": {
+    "primaryPhone": "+91 78372 73372",
+    "secondaryPhone": "+91 78372 75172",
+    "whatsappNumber": "917837273372",
+    "email": "exserviceman.sewasingh@gmail.com",
+    "managedBy": "Sewa Singh (Ex-Serviceman) / R.S. Kushwaha",
+    "address": "23, Sewa Niwas, Preet Colony / Adarsh Nagar, Old Kalka Rd, Near Patiala Light Point & Gold Mark, Utrathiya / Baltana, Zirakpur, Punjab 160104",
+    "shortAddress": "23, Sewa Niwas, Preet Colony / Adarsh Nagar, Zirakpur",
+    "suitableFor": "Boys, Students & Working Men"
+  },
+  "hero": {
+    "eyebrow": "Boys & Gents PG Accommodation in Zirakpur",
+    "verifiedPill": "✓ Ex-Serviceman Managed · Zero Brokerage",
+    "lead": "Sewa Niwas PG (also listed as Sewa Singh PG) offers fully furnished single & twin-sharing rooms near Patiala Light Point, Old Kalka Road, Zirakpur — complete with a self-cook kitchen, high-speed WiFi, RO water, power backup, laundry, and 24/7 CCTV security.",
+    "stats": [
+      { "value": "4.9★ / 4.0★", "label": "Justdial (13) & Google (31)" },
+      { "value": "₹3,500–₹4,000+", "label": "Starting Monthly Rent" },
+      { "value": "No Curfew", "label": "Independent Resident Entry" },
+      { "value": "Tricity Hub", "label": "Chd · Mohali · Panchkula" }
+    ]
+  },
+  "rooms": [
+    {
+      "id": "single-ac",
+      "title": "Single Occupancy (AC)",
+      "tag": "Most Popular",
+      "availability": "Available",
+      "price": "₹9,000",
+      "priceUnit": "/month + electricity",
+      "description": "A private air-conditioned room designed for focus and comfort, with personal wardrobe, attached bath/geyser, and study corner.",
+      "features": ["🛏️ 1 Bed", "🚿 Attached Bath", "❄️ AC", "📚 Study Desk"],
+      "image": "img/rooms/room-single-desk.jpg",
+      "whatsappMessage": "Hi, I'm interested in the Single Occupancy (AC) room at Sewa Niwas PG. Could you share availability and details?"
+    },
+    {
+      "id": "twin-ac",
+      "title": "Twin Sharing (AC)",
+      "tag": "Best Value",
+      "availability": "Available",
+      "price": "₹6,500",
+      "priceUnit": "/person/month + electricity",
+      "description": "Twin beds with individual cupboards, side tables, air conditioning & air cooler options — ideal for students and working roommates.",
+      "features": ["🛏️ 2 Beds", "🚿 Attached / Shared Bath", "❄️ AC"],
+      "image": "img/rooms/room-double-window.jpg",
+      "whatsappMessage": "Hi, I'm interested in the Twin Sharing (AC) room at Sewa Niwas PG. Could you share availability and details?"
+    },
+    {
+      "id": "twin-fan",
+      "title": "Twin Sharing (Fan / Cooler)",
+      "tag": "Budget Friendly",
+      "availability": "Available",
+      "price": "₹4,000",
+      "priceUnit": "/person/month",
+      "description": "Twin beds with personal wardrobes and ceiling fan / cooler cooling, great for students and professionals seeking maximum savings.",
+      "features": ["🛏️ 2 Beds", "🚿 Shared Bath", "🌀 Fan / Cooler"],
+      "image": "img/rooms/room-triple-shared.jpg",
+      "whatsappMessage": "Hi, I'm interested in the Twin Sharing (Fan / Cooler) room at Sewa Niwas PG. Could you share availability and details?"
+    }
+  ],
+  "terms": {
+    "portalRatesLabel": "Portal-Listed Rates",
+    "portalRatesValue": "₹3,500–₹4,000/bed",
+    "portalRatesNote": "Select twin-sharing AC/non-AC beds listed on MagicBricks & RoomNiva; single sharing from ₹8,000–₹9,000.",
+    "depositLabel": "Security Deposit",
+    "depositValue": "₹1,000 – 1 Month",
+    "depositNote": "Low portal deposits (₹1,000 MagicBricks / ₹2,000 RoomNiva) or 1 month's rent depending on room & tenure.",
+    "noticeLabel": "Notice & Flexibility",
+    "noticeValue": "1 Week – 30 Days",
+    "noticeNote": "Flexible stay options with zero brokerage. Confirm exact current availability & utility terms on call.",
+    "policyLabel": "House Policy",
+    "policyValue": "No Gate Curfew",
+    "policyNote": "Relaxed, friendly rules for working professionals & boys; free bike parking & visitor-friendly entry."
+  },
+  "faqs": [
+    {
+      "question": "Is there a security deposit required?",
+      "answer": "Yes, a refundable security deposit is required at move-in. Depending on the room plan and booking channel, portals list low deposits starting at ₹1,000–₹2,000, while direct monthly agreements may require up to one month's rent — fully refunded when you vacate subject to a standard room check."
+    },
+    {
+      "question": "Do you provide meals at Sewa Niwas PG?",
+      "answer": "Meals are not forced into your rent, keeping your monthly cost low. You get access to a shared self-cook kitchen equipped with a refrigerator, microwave, RO purifier, and water cooler — plus plenty of budget restaurants and tiffin options like Mr. Cook (350 m), S S Punjabi Tadka (380 m), and Ghar Ka Swaad (410 m) within walking distance."
+    },
+    {
+      "question": "Are there strict gate closing timings or curfews?",
+      "answer": "No rigid gate-closing time. Portal listings and tenant reviews note a friendly, independent living environment suited for shift workers, IT professionals, and students, backed by 24/7 CCTV and on-site caretaker support."
+    },
+    {
+      "question": "Can I choose my roommates in sharing rooms?",
+      "answer": "Yes — if you are moving in with friends or colleagues, let us know in advance and we will do our best to allot you the same twin-sharing room based on availability."
+    },
+    {
+      "question": "What is the minimum stay duration and notice period?",
+      "answer": "Standard direct agreements start at 3 months with flexible monthly renewal afterwards. Portal plans list flexible 1-week to 30-day notice periods — confirm your exact preference with us during your visit."
+    },
+    {
+      "question": "Is parking available on-site?",
+      "answer": "Yes — free covered two-wheeler parking, on-site parking lot, and free street parking are available at the building."
+    },
+    {
+      "question": "Where is Sewa Niwas PG located?",
+      "answer": "23, Sewa Niwas, Preet Colony / Adarsh Nagar, Old Kalka Road, Near Patiala Light Point & Gold Mark, Utrathiya / Baltana, Zirakpur, Punjab (160104 / 140603) — Google Plus Code: MR4F+72 Zirakpur."
+    },
+    {
+      "question": "What is the rent for a PG room at Sewa Niwas PG in Zirakpur?",
+      "answer": "Direct plans start at ₹4,000/month (Twin Sharing Fan), ₹6,500/month (Twin Sharing AC), and ₹9,000/month (Single Occupancy AC). Select sharing beds on portals are also advertised from ₹3,500–₹4,000/month and single rooms from ₹8,000/month. WiFi, daily cleaning, RO water, power backup, and laundry are included."
+    },
+    {
+      "question": "How do I book a room or schedule a visit?",
+      "answer": "Call or WhatsApp +91 78372 73372 (or call +91 78372 75172), or submit the enquiry form below. Walk-in visits are open 9:00 AM – 5:00 PM daily with zero brokerage."
+    }
+  ]
+}
