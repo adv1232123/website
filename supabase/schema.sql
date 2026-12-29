@@ -41,3 +41,7 @@ create trigger trg_enquiries_updated_at
 
 -- Keep public anonymous access locked down; server-side /api routes use SUPABASE_SERVICE_ROLE_KEY.
 alter table public.enquiries enable row level security;
+
+revoke all on table public.enquiries from anon, authenticated;
+grant usage on schema public to service_role;
+grant all on table public.enquiries to service_role;
