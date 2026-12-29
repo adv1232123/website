@@ -471,6 +471,33 @@ async function handleApiRequest(req, res, pathname) {
     return sendJson(res, 405, { error: 'Method not allowed.' });
   }
 
+  if (req.method === 'GET' && pathname === '/api/cron/keepalive') {
+    const cronSecret = process.env.CRON_SECRET;
+    if (cronSecret) {
+      const authHeader = req.headers.authorization || '';
+      const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7) : '';
+      if (!constantTimeMatch(token, cronSecret)) {
+        return sendJson(res, 401, { error: 'Unauthorized cron invocation.' });
+      }
+    }
+
+    const sb = getSupabaseCredentials();
+    if (!sb) {
+      return sendJson(res, 200, {
+        ok: true,
+        supabase: 'not_configured',
+        timestamp: new Date().toISOString()
+      });
+    }
+
+    await supabaseFetch(sb, 'enquiries?select=id&limit=1');
+    return sendJson(res, 200, {
+      ok: true,
+      supabase: 'pinged',
+      timestamp: new Date().toISOString()
+    });
+  }
+
   return sendJson(res, 404, { error: 'API route not found.' });
 }
 
