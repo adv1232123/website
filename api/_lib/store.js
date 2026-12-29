@@ -5,6 +5,14 @@
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const {
+  getEnquiryStorageInfo,
+  validateNewEnquiry,
+  listEnquiries,
+  createEnquiry,
+  updateEnquiry,
+  deleteEnquiry
+} = require('./enquiries');
 
 const ROOT_DIR = path.resolve(__dirname, '../..');
 const ENV_PATH = path.join(ROOT_DIR, '.env');
@@ -367,6 +375,65 @@ async function handleApiRequest(req, res, pathname) {
     const defaults = readDefaultConfig();
     const storage = await writeConfig(defaults);
     return sendJson(res, 200, { ok: true, config: defaults, storage });
+  }
+
+  if (req.method === 'POST' && pathname === '/api/enquiries') {
+    const body = await readJsonBody(req);
+    const { error, isBot, data } = validateNewEnquiry(body);
+    if (isBot) {
+      return sendJson(res, 200, { ok: true, success: true });
+    }
+    if (error) {
+      return sendJson(res, 400, { error });
+    }
+    const created = await createEnquiry(data);
+    return sendJson(res, 201, {
+      ok: true,
+      success: true,
+      enquiry: created,
+      storage: getEnquiryStorageInfo()
+    });
+  }
+
+  if (pathname === '/api/admin/enquiries') {
+    const session = getAuthenticatedAdmin(req);
+    if (!session) {
+      return sendJson(res, 401, { error: 'Unauthorized. Please log in.' });
+    }
+
+    if (req.method === 'GET') {
+      const enquiries = await listEnquiries();
+      return sendJson(res, 200, {
+        enquiries,
+        storage: getEnquiryStorageInfo()
+      });
+    }
+
+    if (req.method === 'PATCH') {
+      const body = await readJsonBody(req);
+      const updated = await updateEnquiry(body.id, body);
+      return sendJson(res, 200, {
+        ok: true,
+        enquiry: updated,
+        storage: getEnquiryStorageInfo()
+      });
+    }
+
+    if (req.method === 'DELETE') {
+      const urlObj = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
+      let id = urlObj.searchParams.get('id');
+      if (!id) {
+        const body = await readJsonBody(req);
+        id = body && body.id;
+      }
+      await deleteEnquiry(id);
+      return sendJson(res, 200, {
+        ok: true,
+        storage: getEnquiryStorageInfo()
+      });
+    }
+
+    return sendJson(res, 405, { error: 'Method not allowed.' });
   }
 
   return sendJson(res, 404, { error: 'API route not found.' });

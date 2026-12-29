@@ -214,36 +214,57 @@ document.addEventListener('DOMContentLoaded', function () {
     if (event.key === 'ArrowRight') openLightbox(currentPhotoIdx + 1);
   });
 
-  // 6. Enquiry form submission (powered by Web3Forms)
+  // 6. Enquiry form submission (saved to /api/enquiries -> Supabase)
   var enquiryForm = document.getElementById('enquiryForm');
   var formNote = document.getElementById('formNote');
   var formError = document.getElementById('formError');
   var submitButton = document.getElementById('enquirySubmit');
 
   if (enquiryForm && formNote && formError && submitButton) {
+    var defaultErrorText = formError.textContent;
+
     enquiryForm.addEventListener('submit', function (event) {
       event.preventDefault();
 
       formNote.classList.remove('visible');
       formError.classList.remove('visible');
+      formError.textContent = defaultErrorText;
 
       var originalButtonText = submitButton.textContent;
       submitButton.disabled = true;
       submitButton.textContent = 'Sending...';
 
       var formData = new FormData(enquiryForm);
+      var payload = {
+        fullName: String(formData.get('fullName') || ''),
+        phone: String(formData.get('phone') || ''),
+        email: String(formData.get('email') || ''),
+        roomType: String(formData.get('roomType') || ''),
+        message: String(formData.get('message') || ''),
+        botcheck: formData.get('botcheck') ? true : false
+      };
 
       fetch(enquiryForm.action, {
         method: 'POST',
-        body: formData,
-        headers: { Accept: 'application/json' }
+        body: JSON.stringify(payload),
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json'
+        }
       })
-        .then(function (response) { return response.json(); })
-        .then(function (result) {
-          if (result.success) {
+        .then(function (response) {
+          return response.json().then(function (data) {
+            return { ok: response.ok, status: response.status, data: data };
+          });
+        })
+        .then(function (res) {
+          if (res.ok && res.data && (res.data.success || res.data.ok)) {
             enquiryForm.reset();
             formNote.classList.add('visible');
           } else {
+            if (res.status === 400 && res.data && res.data.error) {
+              formError.textContent = res.data.error;
+            }
             formError.classList.add('visible');
           }
         })

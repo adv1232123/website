@@ -26,7 +26,18 @@
   var addRoomBtn = document.getElementById('addRoomBtn');
   var addFaqBtn = document.getElementById('addFaqBtn');
 
+  var enquiriesList = document.getElementById('enquiriesList');
+  var enquiryFilters = document.getElementById('enquiryFilters');
+  var enquirySearchInput = document.getElementById('enquirySearchInput');
+  var refreshEnquiriesBtn = document.getElementById('refreshEnquiriesBtn');
+  var enquiryStorageWarning = document.getElementById('enquiryStorageWarning');
+  var enquiryStorageModeLabel = document.getElementById('enquiryStorageModeLabel');
+  var enquiriesPendingBadge = document.getElementById('enquiriesPendingBadge');
+
   var currentConfig = null;
+  var enquiriesData = [];
+  var activeEnquiryFilter = 'all';
+  var enquirySearchTerm = '';
   var toastTimer = null;
 
   function showToast(message, type) {
@@ -86,6 +97,7 @@
       btn.classList.add('active');
       var target = document.getElementById('panel-' + tabId);
       if (target) target.classList.add('active');
+      if (tabId === 'enquiries') loadEnquiries(false);
     });
   });
 
@@ -311,11 +323,397 @@
     clearDirty();
   }
 
+  var STATUS_LABELS = {
+    new: 'New',
+    waiting: 'Waiting',
+    completed: 'Completed',
+    finalized: 'Finalized'
+  };
+
+  function formatDateTime(isoStr) {
+    if (!isoStr) return '';
+    var d = new Date(isoStr);
+    if (isNaN(d.getTime())) return isoStr;
+    return d.toLocaleString('en-IN', {
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit'
+    });
+  }
+
+  function toWhatsAppDigits(phone) {
+    var digits = String(phone || '').replace(/[^\d]/g, '');
+    if (digits.length === 10) return '91' + digits;
+    return digits;
+  }
+
+  function updateEnquiryStorageBanner(storage) {
+    if (!enquiryStorageWarning) return;
+    if (storage && storage.mode !== 'supabase') {
+      if (enquiryStorageModeLabel) {
+        enquiryStorageModeLabel.textContent =
+          storage.mode === 'file' ? 'local JSON file (data/enquiries.json)' : 'temporary Vercel /tmp storage';
+      }
+      enquiryStorageWarning.hidden = false;
+    } else {
+      enquiryStorageWarning.hidden = true;
+    }
+  }
+
+  function updateEnquirySummary() {
+    var counts = { total: enquiriesData.length, new: 0, waiting: 0, completed: 0, finalized: 0 };
+    enquiriesData.forEach(function (item) {
+      var st = item.status || 'new';
+      if (counts[st] !== undefined) counts[st] += 1;
+    });
+
+    var setStat = function (id, val) {
+      var el = document.getElementById(id);
+      if (el) el.textContent = String(val);
+    };
+    setStat('statTotal', counts.total);
+    setStat('statNew', counts.new);
+    setStat('statWaiting', counts.waiting);
+    setStat('statCompleted', counts.completed);
+    setStat('statFinalized', counts.finalized);
+
+    if (enquiriesPendingBadge) {
+      var openCount = counts.new + counts.waiting;
+      if (openCount > 0) {
+        enquiriesPendingBadge.textContent = String(openCount);
+        enquiriesPendingBadge.hidden = false;
+      } else {
+        enquiriesPendingBadge.hidden = true;
+      }
+    }
+  }
+
+  function renderEnquiries() {
+    if (!enquiriesList) return;
+    updateEnquirySummary();
+    enquiriesList.innerHTML = '';
+
+    var query = enquirySearchTerm.trim().toLowerCase();
+    var filtered = enquiriesData.filter(function (item) {
+      if (activeEnquiryFilter !== 'all' && item.status !== activeEnquiryFilter) {
+        return false;
+      }
+      if (!query) return true;
+      var haystack = [
+        item.full_name,
+        item.phone,
+        item.email,
+        item.room_type,
+        item.message,
+        item.admin_notes
+      ].join(' ').toLowerCase();
+      return haystack.indexOf(query) !== -1;
+    });
+
+    if (filtered.length === 0) {
+      var emptyCard = document.createElement('div');
+      emptyCard.className = 'editor-card enquiry-empty';
+      emptyCard.textContent = enquiriesData.length === 0
+        ? 'No enquiries received yet. Submissions from the website form will appear here.'
+        : 'No enquiries match the selected filter or search.';
+      enquiriesList.appendChild(emptyCard);
+      return;
+    }
+
+    filtered.forEach(function (item) {
+      var card = document.createElement('div');
+      card.className = 'editor-card enquiry-card';
+
+      // Top bar
+      var top = document.createElement('div');
+      top.className = 'enquiry-card-top';
+
+      var titleGroup = document.createElement('div');
+      titleGroup.className = 'enquiry-title-group';
+
+      var nameRow = document.createElement('div');
+      nameRow.className = 'enquiry-name-row';
+      var nameH3 = document.createElement('h3');
+      nameH3.textContent = item.full_name || 'Unnamed Visitor';
+      nameRow.appendChild(nameH3);
+
+      if (item.room_type) {
+        var roomPill = document.createElement('span');
+        roomPill.className = 'enquiry-room-pill';
+        roomPill.textContent = item.room_type;
+        nameRow.appendChild(roomPill);
+      }
+
+      titleGroup.appendChild(nameRow);
+
+      var timeEl = document.createElement('span');
+      timeEl.className = 'enquiry-time';
+      timeEl.textContent = 'Received: ' + formatDateTime(item.created_at) +
+        (item.updated_at && item.updated_at !== item.created_at ? ' · Updated: ' + formatDateTime(item.updated_at) : '');
+      titleGroup.appendChild(timeEl);
+
+      top.appendChild(titleGroup);
+
+      var badge = document.createElement('span');
+      badge.className = 'status-badge status-' + (item.status || 'new');
+      badge.textContent = STATUS_LABELS[item.status] || 'New';
+      top.appendChild(badge);
+
+      card.appendChild(top);
+
+      // Details grid
+      var details = document.createElement('div');
+      details.className = 'enquiry-details-grid';
+
+      var phoneBox = document.createElement('div');
+      phoneBox.className = 'enquiry-detail-box';
+      var phoneLbl = document.createElement('span');
+      phoneLbl.className = 'detail-label';
+      phoneLbl.textContent = 'Phone / WhatsApp';
+      phoneBox.appendChild(phoneLbl);
+
+      var phoneLinks = document.createElement('div');
+      phoneLinks.className = 'enquiry-contact-links';
+      var telA = document.createElement('a');
+      telA.className = 'enquiry-link';
+      telA.href = 'tel:' + String(item.phone || '').replace(/[^\d+]/g, '');
+      telA.textContent = item.phone || '—';
+      phoneLinks.appendChild(telA);
+
+      var waDigits = toWhatsAppDigits(item.phone);
+      if (waDigits.length >= 10) {
+        var waA = document.createElement('a');
+        waA.className = 'btn-wa-mini';
+        waA.target = '_blank';
+        waA.rel = 'noopener';
+        waA.href = 'https://wa.me/' + waDigits + '?text=' + encodeURIComponent(
+          'Hi ' + (item.full_name || '') + ', thank you for your enquiry at Sewa Niwas PG, Zirakpur' +
+          (item.room_type ? ' regarding ' + item.room_type : '') + '. How can we help you?'
+        );
+        waA.textContent = 'WhatsApp ↗';
+        phoneLinks.appendChild(waA);
+      }
+      phoneBox.appendChild(phoneLinks);
+      details.appendChild(phoneBox);
+
+      var emailBox = document.createElement('div');
+      emailBox.className = 'enquiry-detail-box';
+      var emailLbl = document.createElement('span');
+      emailLbl.className = 'detail-label';
+      emailLbl.textContent = 'Email';
+      emailBox.appendChild(emailLbl);
+      if (item.email) {
+        var mailA = document.createElement('a');
+        mailA.className = 'enquiry-link';
+        mailA.href = 'mailto:' + item.email;
+        mailA.textContent = item.email;
+        emailBox.appendChild(mailA);
+      } else {
+        var noEmail = document.createElement('span');
+        noEmail.className = 'muted-small';
+        noEmail.textContent = 'Not provided';
+        emailBox.appendChild(noEmail);
+      }
+      details.appendChild(emailBox);
+
+      card.appendChild(details);
+
+      // Message
+      var msgBox = document.createElement('div');
+      msgBox.className = 'enquiry-message-box';
+      msgBox.textContent = item.message ? item.message : 'No additional message provided.';
+      card.appendChild(msgBox);
+
+      // Status actions + delete
+      var actionsBar = document.createElement('div');
+      actionsBar.className = 'enquiry-actions-bar';
+
+      var statusGroup = document.createElement('div');
+      statusGroup.className = 'status-btn-group';
+      var stLabel = document.createElement('span');
+      stLabel.className = 'status-btn-label';
+      stLabel.textContent = 'Mark as:';
+      statusGroup.appendChild(stLabel);
+
+      ['new', 'waiting', 'completed', 'finalized'].forEach(function (statusKey) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'status-action-btn' + (item.status === statusKey ? ' is-active' : '');
+        btn.setAttribute('data-next-status', statusKey);
+        btn.textContent = STATUS_LABELS[statusKey];
+        btn.disabled = item.status === statusKey;
+        btn.addEventListener('click', function () {
+          patchEnquiry(item.id, { status: statusKey }, btn);
+        });
+        statusGroup.appendChild(btn);
+      });
+      actionsBar.appendChild(statusGroup);
+
+      var delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.className = 'btn btn-outline-danger';
+      delBtn.textContent = 'Delete';
+      delBtn.addEventListener('click', function () {
+        if (!window.confirm('Delete enquiry from "' + (item.full_name || 'this visitor') + '"?')) return;
+        removeEnquiry(item.id, delBtn);
+      });
+      actionsBar.appendChild(delBtn);
+      card.appendChild(actionsBar);
+
+      // Notes row
+      var notesRow = document.createElement('div');
+      notesRow.className = 'enquiry-notes-row';
+      var notesField = document.createElement('div');
+      notesField.className = 'field';
+      var notesLbl = document.createElement('label');
+      notesLbl.textContent = 'Admin Notes (Internal)';
+      var notesIn = document.createElement('input');
+      notesIn.type = 'text';
+      notesIn.placeholder = 'e.g., Called back, scheduled visit for Sunday 11 AM...';
+      notesIn.value = item.admin_notes || '';
+      notesField.appendChild(notesLbl);
+      notesField.appendChild(notesIn);
+      notesRow.appendChild(notesField);
+
+      var saveNoteBtn = document.createElement('button');
+      saveNoteBtn.type = 'button';
+      saveNoteBtn.className = 'btn btn-outline-navy';
+      saveNoteBtn.textContent = 'Save Note';
+      saveNoteBtn.addEventListener('click', function () {
+        patchEnquiry(item.id, { adminNotes: notesIn.value }, saveNoteBtn);
+      });
+      notesRow.appendChild(saveNoteBtn);
+      card.appendChild(notesRow);
+
+      enquiriesList.appendChild(card);
+    });
+  }
+
+  async function loadEnquiries(showErrors) {
+    if (!enquiriesList) return;
+    try {
+      var res = await fetch('/api/admin/enquiries', { cache: 'no-store' });
+      var data = await parseJsonSafe(res);
+      if (res.status === 401) {
+        dashboardView.hidden = true;
+        loginView.hidden = false;
+        return;
+      }
+      if (!res.ok) {
+        enquiriesList.innerHTML = '';
+        var errCard = document.createElement('div');
+        errCard.className = 'editor-card enquiry-empty';
+        errCard.textContent = 'Could not load enquiries: ' + (data.error || ('HTTP ' + res.status));
+        enquiriesList.appendChild(errCard);
+        if (showErrors) showToast(data.error || 'Failed to load enquiries.', 'error');
+        return;
+      }
+      enquiriesData = Array.isArray(data.enquiries) ? data.enquiries : [];
+      updateEnquiryStorageBanner(data.storage);
+      renderEnquiries();
+    } catch {
+      if (showErrors) showToast('Network error loading enquiries.', 'error');
+    }
+  }
+
+  async function patchEnquiry(id, payload, triggerBtn) {
+    if (triggerBtn) triggerBtn.disabled = true;
+    try {
+      var res = await fetch('/api/admin/enquiries', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(Object.assign({ id: id }, payload))
+      });
+      var data = await parseJsonSafe(res);
+      if (res.status === 401) {
+        showToast('Session expired. Please sign in again.', 'error');
+        dashboardView.hidden = true;
+        loginView.hidden = false;
+        return;
+      }
+      if (!res.ok) {
+        showToast(data.error || 'Failed to update enquiry.', 'error');
+        return;
+      }
+      var updated = data.enquiry;
+      enquiriesData = enquiriesData.map(function (it) {
+        return it.id === id ? updated : it;
+      });
+      renderEnquiries();
+      showToast(
+        payload.status ? ('Marked as ' + (STATUS_LABELS[payload.status] || payload.status) + '.') : 'Admin note saved.',
+        'success'
+      );
+    } catch {
+      showToast('Network error updating enquiry.', 'error');
+    } finally {
+      if (triggerBtn) triggerBtn.disabled = false;
+    }
+  }
+
+  async function removeEnquiry(id, triggerBtn) {
+    if (triggerBtn) triggerBtn.disabled = true;
+    try {
+      var res = await fetch('/api/admin/enquiries?id=' + encodeURIComponent(id), {
+        method: 'DELETE'
+      });
+      var data = await parseJsonSafe(res);
+      if (res.status === 401) {
+        showToast('Session expired. Please sign in again.', 'error');
+        dashboardView.hidden = true;
+        loginView.hidden = false;
+        return;
+      }
+      if (!res.ok) {
+        showToast(data.error || 'Failed to delete enquiry.', 'error');
+        return;
+      }
+      enquiriesData = enquiriesData.filter(function (it) { return it.id !== id; });
+      renderEnquiries();
+      showToast('Enquiry deleted.', 'success');
+    } catch {
+      showToast('Network error deleting enquiry.', 'error');
+    } finally {
+      if (triggerBtn) triggerBtn.disabled = false;
+    }
+  }
+
+  if (enquiryFilters) {
+    enquiryFilters.addEventListener('click', function (e) {
+      var chip = e.target.closest('.filter-chip');
+      if (!chip) return;
+      activeEnquiryFilter = chip.getAttribute('data-status') || 'all';
+      enquiryFilters.querySelectorAll('.filter-chip').forEach(function (c) {
+        c.classList.toggle('active', c === chip);
+      });
+      renderEnquiries();
+    });
+  }
+
+  if (enquirySearchInput) {
+    enquirySearchInput.addEventListener('input', function () {
+      enquirySearchTerm = enquirySearchInput.value || '';
+      renderEnquiries();
+    });
+  }
+
+  if (refreshEnquiriesBtn) {
+    refreshEnquiriesBtn.addEventListener('click', async function () {
+      refreshEnquiriesBtn.disabled = true;
+      await loadEnquiries(true);
+      refreshEnquiriesBtn.disabled = false;
+      showToast('Enquiries refreshed.', 'success');
+    });
+  }
+
   async function loadDashboard() {
     var res = await fetch('/api/config', { cache: 'no-store' });
     if (!res.ok) throw new Error('Failed to load configuration');
     var config = await res.json();
     populateDashboard(config);
+    await loadEnquiries(false);
   }
 
   async function checkSession() {

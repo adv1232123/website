@@ -86,7 +86,7 @@ const server = http.createServer(async (req, res) => {
 
     sendJson(res, 405, { error: 'Method not allowed' });
   } catch (err) {
-    sendJson(res, 400, { error: err.message || 'Bad request' });
+    sendJson(res, err.statusCode || 400, { error: err.message || 'Bad request' });
   }
 });
 

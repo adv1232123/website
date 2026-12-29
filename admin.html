@@ -82,6 +82,7 @@
       <!-- Tab Navigation -->
       <nav class="admin-tabs" aria-label="Admin sections">
         <button type="button" class="admin-tab active" data-tab="rooms">🛏️ Rooms &amp; Pricing</button>
+        <button type="button" class="admin-tab" data-tab="enquiries">📩 Enquiries <span class="tab-count-badge" id="enquiriesPendingBadge" hidden>0</span></button>
         <button type="button" class="admin-tab" data-tab="timings">🕒 Timings &amp; Stay Terms</button>
         <button type="button" class="admin-tab" data-tab="contact">📞 Contact, Hero &amp; Banner</button>
         <button type="button" class="admin-tab" data-tab="faqs">❓ FAQs</button>
@@ -99,7 +100,45 @@
         <div id="roomsEditor" class="cards-stack"></div>
       </section>
 
-      <!-- TAB 2: TIMINGS & STAY TERMS -->
+      <!-- TAB 2: ENQUIRIES -->
+      <section class="tab-panel" id="panel-enquiries">
+        <div class="panel-head">
+          <div>
+            <h2>Enquiries &amp; Callback Requests</h2>
+            <p>Incoming requests from the website enquiry form. Mark leads as Waiting, Completed, or Finalized and save notes.</p>
+          </div>
+          <button type="button" class="btn btn-outline-navy" id="refreshEnquiriesBtn">↻ Refresh</button>
+        </div>
+
+        <div class="storage-warning" id="enquiryStorageWarning" hidden>
+          <strong>Supabase not connected yet:</strong> Enquiries are currently using <span id="enquiryStorageModeLabel">temporary storage</span>. Connect <strong>Supabase</strong> in your Vercel project (setting <code>SUPABASE_URL</code> &amp; <code>SUPABASE_SERVICE_ROLE_KEY</code>) and run <code>supabase/schema.sql</code> to store enquiries permanently.
+        </div>
+
+        <div class="enquiry-summary-grid" id="enquiryStats">
+          <div class="enquiry-stat-card"><span>Total</span><strong id="statTotal">0</strong></div>
+          <div class="enquiry-stat-card stat-new"><span>New</span><strong id="statNew">0</strong></div>
+          <div class="enquiry-stat-card stat-waiting"><span>Waiting</span><strong id="statWaiting">0</strong></div>
+          <div class="enquiry-stat-card stat-completed"><span>Completed</span><strong id="statCompleted">0</strong></div>
+          <div class="enquiry-stat-card stat-finalized"><span>Finalized</span><strong id="statFinalized">0</strong></div>
+        </div>
+
+        <div class="enquiry-toolbar">
+          <div class="enquiry-filters" id="enquiryFilters" role="group" aria-label="Filter enquiries by status">
+            <button type="button" class="filter-chip active" data-status="all">All</button>
+            <button type="button" class="filter-chip" data-status="new">New</button>
+            <button type="button" class="filter-chip" data-status="waiting">Waiting</button>
+            <button type="button" class="filter-chip" data-status="completed">Completed</button>
+            <button type="button" class="filter-chip" data-status="finalized">Finalized</button>
+          </div>
+          <div class="enquiry-search-wrap">
+            <input type="search" id="enquirySearchInput" placeholder="Search name, phone, room, or message...">
+          </div>
+        </div>
+
+        <div id="enquiriesList" class="cards-stack"></div>
+      </section>
+
+      <!-- TAB 3: TIMINGS & STAY TERMS -->
       <section class="tab-panel" id="panel-timings">
         <div class="panel-head">
           <div>
