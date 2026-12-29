@@ -10,7 +10,7 @@ const ROOT_DIR = path.resolve(__dirname, '../..');
 const ENV_PATH = path.join(ROOT_DIR, '.env');
 const DATA_DIR = path.join(ROOT_DIR, 'data');
 const LOCAL_CONFIG_PATH = path.join(DATA_DIR, 'site-config.json');
-const DEFAULT_CONFIG_PATH = path.join(__dirname, '../_default-config.json');
+const DEFAULT_CONFIG = require('../_default-config.json');
 const TMP_CONFIG_PATH = '/tmp/sewa-niwas-site-config.json';
 const REDIS_KEY = 'sewa_niwas_pg_config';
 
@@ -146,7 +146,7 @@ function buildSessionCookie(req, token, maxAgeSec) {
 }
 
 function readDefaultConfig() {
-  return JSON.parse(fs.readFileSync(DEFAULT_CONFIG_PATH, 'utf8'));
+  return JSON.parse(JSON.stringify(DEFAULT_CONFIG));
 }
 
 async function readConfig() {

@@ -339,6 +339,15 @@
     dashboardView.hidden = true;
   }
 
+  async function parseJsonSafe(res) {
+    var text = await res.text();
+    try {
+      return text ? JSON.parse(text) : {};
+    } catch {
+      return { error: 'Server returned HTTP ' + res.status + ' (non-JSON response).' };
+    }
+  }
+
   // Login submit
   if (loginForm) {
     loginForm.addEventListener('submit', async function (e) {
@@ -356,9 +365,9 @@
             password: loginPassword.value
           })
         });
-        var data = await res.json();
+        var data = await parseJsonSafe(res);
         if (!res.ok) {
-          loginError.textContent = data.error || 'Login failed.';
+          loginError.textContent = data.error || ('Login failed (HTTP ' + res.status + ').');
           loginError.hidden = false;
         } else {
           loginPassword.value = '';
@@ -369,8 +378,8 @@
           await loadDashboard();
           showToast('Signed in! You can now edit live site content.', 'success');
         }
-      } catch {
-        loginError.textContent = 'Cannot reach server. Make sure Node server is running.';
+      } catch (err) {
+        loginError.textContent = 'Cannot reach server: ' + (err && err.message ? err.message : 'Make sure Node server is running.');
         loginError.hidden = false;
       } finally {
         loginSubmitBtn.disabled = false;
@@ -422,7 +431,7 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(currentConfig)
         });
-        var data = await res.json();
+        var data = await parseJsonSafe(res);
         if (res.status === 401) {
           showToast('Session expired. Please sign in again.', 'error');
           dashboardView.hidden = true;
@@ -454,7 +463,7 @@
       resetBtn.disabled = true;
       try {
         var res = await fetch('/api/admin/reset', { method: 'POST' });
-        var data = await res.json();
+        var data = await parseJsonSafe(res);
         if (!res.ok) {
           showToast(data.error || 'Failed to reset.', 'error');
           return;
