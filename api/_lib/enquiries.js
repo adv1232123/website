@@ -303,6 +303,8 @@ async function deleteEnquiry(id) {
 
 module.exports = {
   ENQUIRY_STATUSES,
+  getSupabaseCredentials,
+  supabaseFetch,
   getEnquiryStorageInfo,
   validateNewEnquiry,
   listEnquiries,

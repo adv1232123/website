@@ -76,7 +76,7 @@
     <div class="admin-container admin-body">
 
       <div class="storage-warning" id="storageWarning" hidden>
-        <strong>Temporary Storage Mode on Vercel:</strong> Connect an <strong>Upstash Redis</strong> database in your Vercel project (Storage → Marketplace → Upstash Redis) so saved pricing &amp; timing changes persist permanently across cold starts and redeployments.
+        <strong>Temporary Storage Mode on Vercel:</strong> Connect <strong>Supabase</strong> (setting <code>SUPABASE_URL</code> &amp; <code>SUPABASE_SERVICE_ROLE_KEY</code> and running <code>supabase/schema.sql</code>) or Upstash Redis in your Vercel project so saved pricing &amp; timing changes persist permanently on the live website.
       </div>
 
       <!-- Tab Navigation -->

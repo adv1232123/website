@@ -45,3 +45,21 @@ alter table public.enquiries enable row level security;
 revoke all on table public.enquiries from anon, authenticated;
 grant usage on schema public to service_role;
 grant all on table public.enquiries to service_role;
+
+-- Dynamic site configuration edited from /admin (rooms, pricing, timings, contact, FAQs)
+create table if not exists public.site_config (
+  id text primary key,
+  config jsonb not null,
+  updated_at timestamptz not null default now()
+);
+
+drop trigger if exists trg_site_config_updated_at on public.site_config;
+create trigger trg_site_config_updated_at
+  before update on public.site_config
+  for each row
+  execute function public.set_enquiries_updated_at();
+
+alter table public.site_config enable row level security;
+
+revoke all on table public.site_config from anon, authenticated;
+grant all on table public.site_config to service_role;

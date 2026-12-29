@@ -6,6 +6,8 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const {
+  getSupabaseCredentials,
+  supabaseFetch,
   getEnquiryStorageInfo,
   validateNewEnquiry,
   listEnquiries,
@@ -13,6 +15,8 @@ const {
   updateEnquiry,
   deleteEnquiry
 } = require('./enquiries');
+
+const SITE_CONFIG_ROW_ID = 'main';
 
 const ROOT_DIR = path.resolve(__dirname, '../..');
 const ENV_PATH = path.join(ROOT_DIR, '.env');
@@ -63,6 +67,10 @@ function getRedisCredentials() {
 }
 
 function getStorageInfo() {
+  loadDotEnv();
+  if (getSupabaseCredentials()) {
+    return { mode: 'supabase', persistent: true };
+  }
   if (getRedisCredentials()) {
     return { mode: 'redis', persistent: true };
   }
@@ -158,6 +166,22 @@ function readDefaultConfig() {
 }
 
 async function readConfig() {
+  loadDotEnv();
+  const sb = getSupabaseCredentials();
+  if (sb) {
+    try {
+      const rows = await supabaseFetch(
+        sb,
+        `site_config?id=eq.${encodeURIComponent(SITE_CONFIG_ROW_ID)}&select=config`
+      );
+      if (Array.isArray(rows) && rows[0] && rows[0].config && typeof rows[0].config === 'object') {
+        return rows[0].config;
+      }
+    } catch {
+      // Fall back to Redis/file/default if Supabase table is not ready yet
+    }
+  }
+
   const redis = getRedisCredentials();
   if (redis) {
     try {
@@ -203,6 +227,17 @@ async function readConfig() {
 }
 
 async function writeConfig(configObj) {
+  loadDotEnv();
+  const sb = getSupabaseCredentials();
+  if (sb) {
+    await supabaseFetch(sb, 'site_config?on_conflict=id', {
+      method: 'POST',
+      headers: { Prefer: 'resolution=merge-duplicates,return=representation' },
+      body: { id: SITE_CONFIG_ROW_ID, config: configObj }
+    });
+    return getStorageInfo();
+  }
+
   const redis = getRedisCredentials();
   if (redis) {
     const resp = await fetch(redis.url, {
